@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Creative Universe · Three Live Deploys</title>
+    <meta
+      name="description"
+      content="Three sovereign-futurism deploys. LUMINARA carriers, biometric arsenal, shader arsenal. Vertical promo."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #08080c;
+        --ink: #e8e8ec;
+        --ink-d: #8a8a96;
+        --gold-l: #e8d48b;
+        --gold: #c9a84c;
+        --gold-d: #6a5a26;
+        --cyan: #6ad7e5;
+        --magenta: #d97ac9;
+        --violet: #7a4dff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "JetBrains Mono", monospace;
+        min-height: 100vh;
+        background-image: url("data:image/svg+xml;utf8,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      }
+
+      main {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 80px 32px 120px;
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+      }
+
+      header { display: flex; flex-direction: column; gap: 18px; }
+      .eyebrow {
+        font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
+        color: var(--gold-d);
+      }
+      h1 {
+        font-size: 32px; font-weight: 700; letter-spacing: 0.05em;
+        text-transform: uppercase; line-height: 1.15;
+        background: linear-gradient(170deg, var(--gold-l), var(--gold) 40%, var(--gold-d));
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .lede {
+        font-size: 13px; line-height: 1.6; color: var(--ink-d);
+        max-width: 44ch;
+      }
+
+      .player {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background: #000;
+        border: 1px solid rgba(122, 77, 255, 0.22);
+        box-shadow: 0 0 80px rgba(106, 215, 229, 0.06);
+        overflow: hidden;
+      }
+      .player video {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .player::before {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(180deg, transparent 0%, transparent 92%, var(--bg) 100%);
+        z-index: 2;
+      }
+      .download {
+        position: absolute; right: 14px; bottom: 14px; z-index: 3;
+        font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--ink-d);
+        background: rgba(8,8,12,0.7); border: 1px solid var(--gold-d);
+        padding: 8px 12px; text-decoration: none;
+        backdrop-filter: blur(6px);
+      }
+      .download:hover { color: var(--gold-l); border-color: var(--gold); }
+
+      .stack { display: flex; flex-direction: column; gap: 16px; }
+      .stack-label {
+        font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+        color: var(--cyan);
+      }
+
+      .card {
+        display: grid; grid-template-columns: 36px 1fr; gap: 16px;
+        align-items: center;
+        padding: 18px 20px;
+        border: 1px solid rgba(122, 77, 255, 0.18);
+        background: rgba(13, 13, 18, 0.6);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 200ms, box-shadow 200ms, transform 200ms;
+      }
+      .card:hover {
+        border-color: var(--cyan);
+        box-shadow: 0 0 30px rgba(106, 215, 229, 0.15);
+        transform: translateY(-1px);
+      }
+      .card-num {
+        font-size: 13px; color: var(--gold-d); letter-spacing: 0.2em;
+      }
+      .card-name {
+        font-size: 15px; font-weight: 700; letter-spacing: 0.04em;
+        color: var(--gold-l); text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .card-url {
+        font-size: 11px; color: var(--ink-d); letter-spacing: 0.03em;
+      }
+      .card-url .live { color: var(--cyan); margin-right: 4px; }
+
+      footer {
+        display: flex; flex-direction: column; gap: 8px;
+        padding-top: 32px; border-top: 1px solid rgba(122, 77, 255, 0.14);
+      }
+      .footer-line {
+        font-size: 11px; color: var(--ink-d); letter-spacing: 0.05em;
+      }
+      .footer-line a { color: var(--cyan); text-decoration: none; }
+      .footer-line a:hover { color: var(--gold-l); }
+
+      .meta {
+        display: flex; gap: 18px; flex-wrap: wrap;
+        font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+        color: var(--gold-d);
+      }
+      .meta span::before { content: "·"; margin-right: 8px; color: var(--gold-d); }
+      .meta span:first-child::before { content: ""; margin-right: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">Creative Universe · 2026-06-01</div>
+        <h1>Three Live Deploys</h1>
+        <p class="lede">
+          A 10-second vertical promo for the arsenal. LUMINARA carriers,
+          biometric arsenal, shader arsenal. Sovereign futurism. All live.
+        </p>
+      </header>
+
+      <section class="player" aria-label="Vertical promo video">
+        <video
+          src="arsenal-promo-vertical.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+        ></video>
+        <a class="download" href="arsenal-promo-vertical.mp4" download>
+          ↓ .mp4 · 1.6&nbsp;MB
+        </a>
+      </section>
+
+      <section>
+        <div class="stack-label" style="margin-bottom: 18px;">▸ Deployed · live now</div>
+        <div class="stack">
+          <a class="card" href="https://luminara-three.vercel.app/carriers" target="_blank" rel="noopener">
+            <div class="card-num">01</div>
+            <div>
+              <div class="card-name">Luminara · Carriers</div>
+              <div class="card-url"><span class="live">●</span>luminara-three.vercel.app/carriers</div>
+            </div>
+          </a>
+          <a class="card" href="https://biometric-arsenal.vercel.app" target="_blank" rel="noopener">
+            <div class="card-num">02</div>
+            <div>
+              <div class="card-name">Biometric Arsenal</div>
+              <div class="card-url"><span class="live">●</span>biometric-arsenal.vercel.app</div>
+            </div>
+          </a>
+          <a class="card" href="https://shader-arsenal.vercel.app" target="_blank" rel="noopener">
+            <div class="card-num">03</div>
+            <div>
+              <div class="card-name">Shader Arsenal</div>
+              <div class="card-url"><span class="live">●</span>shader-arsenal.vercel.app</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div class="meta">
+          <span>1080 × 1920</span>
+          <span>30 fps</span>
+          <span>h264</span>
+          <span>10.0 s</span>
+        </div>
+        <div class="footer-line">
+          Source ·
+          <a href="https://github.com/kajica2" target="_blank" rel="noopener">github.com/kajica2</a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
